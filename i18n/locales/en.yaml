@@ -93,6 +93,7 @@ channel.test_advice_auth: "Suggestion: upstream authentication failed. Check tha
 channel.test_advice_not_found: "Suggestion: the upstream endpoint does not exist. Check whether the API address repeats /v1 (use the host only, without /v1 or a trailing slash), and that the model name is one the upstream actually serves"
 channel.test_advice_bad_request: "Suggestion: the upstream rejected the request parameters. Check the model name, model mapping and parameter overrides"
 channel.test_advice_rate_limit: "Suggestion: the upstream is rate-limiting or out of quota. Check the upstream balance, plan and rate limits"
+channel.test_advice_quota: "Suggestion: the upstream account is out of quota or its free allowance is exhausted. Top up or enable compute credits on the upstream platform, then retest. This is the upstream account's balance, not this gateway's user/token quota"
 channel.test_advice_upstream: "Suggestion: the upstream service is failing. Retry later or contact the upstream provider if it persists"
 channel.test_advice_convert: "Suggestion: protocol conversion failed. This channel type may not support the selected endpoint or model; try another test endpoint or model"
 channel.test_advice_unsupported: "Suggestion: this channel type does not support online testing; verify it with a real API call instead"

@@ -116,6 +116,7 @@ const (
 	MsgChannelTestAdviceNotFound     = "channel.test_advice_not_found"
 	MsgChannelTestAdviceBadRequest   = "channel.test_advice_bad_request"
 	MsgChannelTestAdviceRateLimit    = "channel.test_advice_rate_limit"
+	MsgChannelTestAdviceQuota        = "channel.test_advice_quota"
 	MsgChannelTestAdviceUpstream     = "channel.test_advice_upstream"
 	MsgChannelTestAdviceConvert      = "channel.test_advice_convert"
 	MsgChannelTestAdviceUnsupported  = "channel.test_advice_unsupported"

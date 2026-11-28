@@ -117,6 +117,35 @@ func TestChannelTestFailureMessageUnknownHasNoAdvice(t *testing.T) {
 	assert.NotContains(t, message, "Suggestion")
 }
 
+const channelTestQuotaRaw = `bad response status code 429, message: Free allocated quota exceeded., body: {"error":{"message":"Free allocated quota exceeded.","type":"insufficient_quota","code":"Free quota exhausted and balance too low, please recharge compute credits.","param":null,"traceid":"206b47338e8f42f693ee4fef1e311105"}} (Free quota exhausted and balance too low, please recharge compute credits.)`
+
+func TestChannelTestFailureMessageUpstreamQuota(t *testing.T) {
+	c := newChannelTestMessageContext(t, "zh-CN")
+	localErr := errors.New(channelTestQuotaRaw)
+	result := testResult{
+		localErr:    localErr,
+		newAPIError: types.NewOpenAIError(localErr, types.ErrorCodeBadResponse, http.StatusInternalServerError),
+	}
+	message := channelTestFailureMessage(c, channelTestMessageChannel(), "deepseek-v4.1-flash-1017", result)
+	assert.Contains(t, message, "bad response status code 429: Free allocated quota exceeded. (insufficient_quota)")
+	assert.NotContains(t, message, "traceid")
+	assert.NotContains(t, message, `"param":null`)
+	assert.Contains(t, message, "充值")
+	assert.Contains(t, message, "与本网关的用户/令牌额度无关")
+}
+
+func TestChannelTestFailureMessagePlain429KeepsRateLimit(t *testing.T) {
+	c := newChannelTestMessageContext(t, "zh-CN")
+	localErr := errors.New("bad response status code 429, message: slow down")
+	result := testResult{
+		localErr:    localErr,
+		newAPIError: types.NewOpenAIError(localErr, types.ErrorCodeBadResponse, http.StatusInternalServerError),
+	}
+	message := channelTestFailureMessage(c, channelTestMessageChannel(), "deepseek-v4.1-flash-1017", result)
+	assert.Contains(t, message, "限流")
+	assert.NotContains(t, message, "充值")
+}
+
 func TestChannelTestFailureMessageUsesUpstreamModelName(t *testing.T) {
 	c := newChannelTestMessageContext(t, "zh-CN")
 	resultContext, _ := gin.CreateTestContext(httptest.NewRecorder())

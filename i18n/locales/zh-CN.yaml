@@ -94,6 +94,7 @@ channel.test_advice_auth: "建议：上游鉴权失败，请检查渠道密钥�
 channel.test_advice_not_found: "建议：上游接口不存在。请检查 API 地址是否多写了 /v1（应只填主机地址，不带 /v1 或尾部斜杠），并确认模型名为上游真实支持的名称"
 channel.test_advice_bad_request: "建议：上游拒绝了请求参数，请检查模型名、模型重定向与参数覆盖是否符合上游要求"
 channel.test_advice_rate_limit: "建议：上游限流或额度不足，请检查上游账户余额、套餐与速率限制"
+channel.test_advice_quota: "建议：上游平台账户额度不足或免费额度已用尽，请到上游平台充值或开通算力后再测试；这是上游账户的额度，与本网关的用户/令牌额度无关"
 channel.test_advice_upstream: "建议：上游服务异常，请稍后重试；若持续出现请联系上游服务商"
 channel.test_advice_convert: "建议：协议转换失败，该渠道类型可能不支持此端点或模型，请更换测试端点或模型"
 channel.test_advice_unsupported: "建议：该渠道类型暂不支持在线测试，请改用真实 API 调用验证"

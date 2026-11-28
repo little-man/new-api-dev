@@ -311,6 +311,7 @@ func testChannel(ctx context.Context, channel *model.Channel, testUserID int, te
 	}
 
 	testModel = info.UpstreamModelName
+	c.Set("channel_test_model", testModel)
 	// 更新请求中的模型名称
 	request.SetModelName(testModel)
 
@@ -922,7 +923,7 @@ func TestChannel(c *gin.Context) {
 	if result.localErr != nil {
 		resp := gin.H{
 			"success": false,
-			"message": result.localErr.Error(),
+			"message": channelTestFailureMessage(c, channel, testModel, result),
 			"time":    0.0,
 		}
 		if result.newAPIError != nil {
@@ -938,7 +939,7 @@ func TestChannel(c *gin.Context) {
 	if result.newAPIError != nil {
 		c.JSON(http.StatusOK, gin.H{
 			"success":    false,
-			"message":    result.newAPIError.Error(),
+			"message":    channelTestFailureMessage(c, channel, testModel, result),
 			"time":       consumedTime,
 			"error_code": result.newAPIError.GetErrorCode(),
 		})
